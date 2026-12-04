@@ -178,9 +178,9 @@ function AuthPage() {
       <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-sun-soft blur-3xl" />
 
       <div className="relative mx-auto flex max-w-7xl items-center justify-between">
-        <BrandLogo />
-        <Link to="/" className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-muted-foreground transition hover:bg-card hover:text-foreground">
-          <ArrowLeft className="h-4 w-4" /> Về trang chủ
+        <BrandLogo className="shrink-0" />
+        <Link to="/" className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-muted-foreground transition hover:bg-card hover:text-foreground sm:px-4">
+          <ArrowLeft className="h-4 w-4" /> Trang chủ
         </Link>
       </div>
 
@@ -380,7 +380,7 @@ function AuthPage() {
                         disabled={loading || socialLoading !== null}
                         className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full border border-google-border bg-google px-3 py-3 text-sm font-medium text-google-foreground transition hover:-translate-y-0.5 disabled:opacity-60"
                       >
-                        <GoogleIcon /> {socialLoading === "google" ? "Đang mở..." : "Google"}
+                        <GoogleIcon /> {socialLoading === "google" ? "Đang mở..." : "Tiếp tục với Google"}
                       </button>
                       <button
                         type="button"
@@ -388,7 +388,7 @@ function AuthPage() {
                         disabled={loading || socialLoading !== null}
                         className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full border border-border bg-card px-3 py-3 text-sm font-semibold transition hover:-translate-y-0.5 hover:bg-muted disabled:opacity-60"
                       >
-                        <Heart className="h-[18px] w-[18px] fill-coral text-coral" /> {socialLoading === "lovable" ? "Đang mở..." : "Lovable"}
+                        <Heart className="h-[18px] w-[18px] fill-coral text-coral" /> {socialLoading === "lovable" ? "Đang mở..." : "Tiếp tục với Lovable"}
                       </button>
                     </div>
                   </>

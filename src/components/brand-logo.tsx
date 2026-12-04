@@ -9,7 +9,7 @@ export function BrandLogo({ className = "" }: { className?: string }) {
       <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-primary text-primary-foreground shadow-soft">
         <Sprout className="h-5 w-5" aria-hidden="true" />
       </span>
-      <span className="truncate font-display text-xl font-bold tracking-tight">
+      <span className="truncate font-display text-lg font-bold tracking-tight sm:text-xl">
         Nảy Lời <span className="text-coral">Mầm Thanh</span>
       </span>
     </Link>
