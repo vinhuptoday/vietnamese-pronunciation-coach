@@ -38,6 +38,9 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-google: var(--google);
+  --color-google-foreground: var(--google-foreground);
+  --color-google-border: var(--google-border);
 }
 
 :root {
@@ -67,6 +70,9 @@
   --border: oklch(0.91 0.02 85);
   --input: oklch(0.91 0.02 85);
   --ring: oklch(0.56 0.11 150);
+  --google: oklch(1 0 0);
+  --google-foreground: oklch(0.25 0 0);
+  --google-border: oklch(0.52 0.005 155);
   --shadow-soft: 0 20px 50px -20px oklch(0.4 0.06 150 / 0.25);
   --shadow-card: 0 10px 30px -12px oklch(0.3 0.03 250 / 0.18);
 }

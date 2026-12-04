@@ -1,5 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
 import {
   Sprout, Menu, X, Check, Star, Mic, Route as RouteIcon, Gamepad2, Video,
   BarChart3, School, Quote, ArrowRight,
@@ -43,19 +45,28 @@ function Index() {
 
 function Logo() {
   return (
-    <a href="#" className="flex min-w-0 items-center gap-2">
+    <Link to="/" className="flex min-w-0 items-center gap-2">
       <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-primary text-primary-foreground">
         <Sprout className="h-5 w-5" />
       </span>
       <span className="truncate font-display text-xl font-bold">
         Nảy Lời <span className="text-coral">Mầm Thanh</span>
       </span>
-    </a>
+    </Link>
   );
 }
 
 function Header() {
   const [open, setOpen] = useState(false);
+  const { data: user } = useQuery({
+    queryKey: ["auth-user"],
+    queryFn: async () => {
+      const { data } = await supabase.auth.getUser();
+      return data.user;
+    },
+    staleTime: 30_000,
+  });
+
   return (
     <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-lg">
       <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 py-3 lg:flex lg:justify-between">
@@ -66,7 +77,9 @@ function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <a href="#" className="hidden rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-soft transition hover:-translate-y-0.5 sm:inline-block">Đăng nhập</a>
+          <Link to={user ? "/dashboard" : "/auth"} className="hidden rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-soft transition hover:-translate-y-0.5 sm:inline-block">
+            {user ? "Dashboard" : "Đăng nhập"}
+          </Link>
           <button aria-label="Menu" onClick={() => setOpen(!open)} className="rounded-xl p-2 hover:bg-muted lg:hidden">
             {open ? <X /> : <Menu />}
           </button>
@@ -77,7 +90,9 @@ function Header() {
           {nav.map(([l, h]) => (
             <a key={l} href={h} onClick={() => setOpen(false)} className="rounded-xl px-3 py-2 font-medium hover:bg-accent">{l}</a>
           ))}
-          <a href="#" className="mt-2 rounded-full bg-primary px-5 py-2.5 text-center font-semibold text-primary-foreground">Đăng nhập</a>
+          <Link to={user ? "/dashboard" : "/auth"} onClick={() => setOpen(false)} className="mt-2 rounded-full bg-primary px-5 py-2.5 text-center font-semibold text-primary-foreground">
+            {user ? "Dashboard" : "Đăng nhập"}
+          </Link>
         </nav>
       )}
     </header>
@@ -102,9 +117,9 @@ function Hero() {
             Phát hiện lỗi phụ âm đầu, vần và thanh điệu chỉ trong <b className="text-foreground">5 phút</b>. Nhận lộ trình luyện tập riêng cho từng bé với video khẩu hình, bài luyện và trò chơi.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#" className="inline-flex items-center gap-2 rounded-full bg-coral px-7 py-4 font-semibold text-coral-foreground shadow-soft transition hover:-translate-y-0.5">
+            <Link to="/auth" className="inline-flex items-center gap-2 rounded-full bg-coral px-7 py-4 font-semibold text-coral-foreground shadow-soft transition hover:-translate-y-0.5">
               Làm bài kiểm tra miễn phí <ArrowRight className="h-4 w-4" />
-            </a>
+            </Link>
             <a href="#lo-trinh" className="rounded-full border-2 border-primary px-7 py-3.5 font-semibold text-primary transition hover:bg-primary-soft">Xem lộ trình mẫu</a>
           </div>
           <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-muted-foreground">
@@ -283,9 +298,9 @@ function Cta() {
         <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-sun opacity-40 blur-2xl" />
         <h2 className="relative text-4xl font-extrabold md:text-5xl">Bắt đầu hành trình nói hay cho bé</h2>
         <p className="relative mx-auto mt-4 max-w-xl text-lg opacity-90">Bài kiểm tra miễn phí, kết quả ngay sau 5 phút.</p>
-        <a href="#" className="relative mt-8 inline-flex items-center gap-2 rounded-full bg-card px-8 py-4 font-semibold text-coral transition hover:-translate-y-0.5">
+        <Link to="/auth" className="relative mt-8 inline-flex items-center gap-2 rounded-full bg-card px-8 py-4 font-semibold text-coral transition hover:-translate-y-0.5">
           Kiểm tra ngay <ArrowRight className="h-4 w-4" />
-        </a>
+        </Link>
       </div>
     </section>
   );
