@@ -69,11 +69,16 @@ function AuthPage() {
   const [socialLoading, setSocialLoading] = useState<SocialProvider | null>(null);
   const [error, setError] = useState("");
   const [completed, setCompleted] = useState<"signup" | "forgot" | null>(null);
+  const [signedIn, setSignedIn] = useState(false);
 
   useEffect(() => {
     let active = true;
     void supabase.auth.getUser().then(({ data }) => {
-      if (active && data.user) void navigate({ to: "/dashboard", replace: true });
+      if (!active) return;
+      if (data.user) {
+        setSignedIn(true);
+        void navigate({ to: "/dashboard", replace: true });
+      }
     });
     return () => {
       active = false;
@@ -179,9 +184,16 @@ function AuthPage() {
 
       <div className="relative mx-auto flex max-w-7xl items-center justify-between">
         <BrandLogo className="shrink-0" />
-        <Link to="/" className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-muted-foreground transition hover:bg-card hover:text-foreground sm:px-4">
-          <ArrowLeft className="h-4 w-4" /> Trang chủ
-        </Link>
+        <div className="flex items-center gap-1 sm:gap-2">
+          {signedIn && (
+            <Link to="/dashboard" className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground transition hover:-translate-y-0.5 sm:px-4">
+              Vào Dashboard <ArrowRight className="h-4 w-4" />
+            </Link>
+          )}
+          <Link to="/" className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-muted-foreground transition hover:bg-card hover:text-foreground sm:px-4">
+            <ArrowLeft className="h-4 w-4" /> Trang chủ
+          </Link>
+        </div>
       </div>
 
       <div className="relative mx-auto grid max-w-6xl items-stretch gap-6 py-8 lg:grid-cols-[1.02fr_0.98fr] lg:py-12">

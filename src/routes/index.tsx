@@ -56,9 +56,8 @@ function Logo() {
   );
 }
 
-function Header() {
-  const [open, setOpen] = useState(false);
-  const { data: user } = useQuery({
+function useAuthUser() {
+  return useQuery({
     queryKey: ["auth-user"],
     queryFn: async () => {
       const { data } = await supabase.auth.getUser();
@@ -66,6 +65,11 @@ function Header() {
     },
     staleTime: 30_000,
   });
+}
+
+function Header() {
+  const [open, setOpen] = useState(false);
+  const { data: user } = useAuthUser();
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-lg">
@@ -100,6 +104,7 @@ function Header() {
 }
 
 function Hero() {
+  const { data: user } = useAuthUser();
   return (
     <section id="kiem-tra" className="relative">
       <div className="pointer-events-none absolute -left-32 top-10 h-80 w-80 rounded-full bg-sun-soft blur-3xl" />
@@ -117,8 +122,8 @@ function Hero() {
             Phát hiện lỗi phụ âm đầu, vần và thanh điệu chỉ trong <b className="text-foreground">5 phút</b>. Nhận lộ trình luyện tập riêng cho từng bé với video khẩu hình, bài luyện và trò chơi.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/auth" className="inline-flex items-center gap-2 rounded-full bg-coral px-7 py-4 font-semibold text-coral-foreground shadow-soft transition hover:-translate-y-0.5">
-              Làm bài kiểm tra miễn phí <ArrowRight className="h-4 w-4" />
+            <Link to={user ? "/dashboard" : "/auth"} className="inline-flex items-center gap-2 rounded-full bg-coral px-7 py-4 font-semibold text-coral-foreground shadow-soft transition hover:-translate-y-0.5">
+              {user ? "Vào Dashboard luyện tập" : "Làm bài kiểm tra miễn phí"} <ArrowRight className="h-4 w-4" />
             </Link>
             <a href="#lo-trinh" className="rounded-full border-2 border-primary px-7 py-3.5 font-semibold text-primary transition hover:bg-primary-soft">Xem lộ trình mẫu</a>
           </div>
@@ -292,14 +297,15 @@ function Testimonials() {
 }
 
 function Cta() {
+  const { data: user } = useAuthUser();
   return (
     <section className="mx-auto max-w-7xl px-5 py-24">
       <div className="relative overflow-hidden rounded-[2.5rem] bg-coral px-8 py-16 text-center text-coral-foreground shadow-soft">
         <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-sun opacity-40 blur-2xl" />
         <h2 className="relative text-4xl font-extrabold md:text-5xl">Bắt đầu hành trình nói hay cho bé</h2>
         <p className="relative mx-auto mt-4 max-w-xl text-lg opacity-90">Bài kiểm tra miễn phí, kết quả ngay sau 5 phút.</p>
-        <Link to="/auth" className="relative mt-8 inline-flex items-center gap-2 rounded-full bg-card px-8 py-4 font-semibold text-coral transition hover:-translate-y-0.5">
-          Kiểm tra ngay <ArrowRight className="h-4 w-4" />
+        <Link to={user ? "/dashboard" : "/auth"} className="relative mt-8 inline-flex items-center gap-2 rounded-full bg-card px-8 py-4 font-semibold text-coral transition hover:-translate-y-0.5">
+          {user ? "Vào Dashboard" : "Kiểm tra ngay"} <ArrowRight className="h-4 w-4" />
         </Link>
       </div>
     </section>
